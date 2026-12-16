@@ -1,0 +1,31 @@
+﻿Test Case ID,Module,Title,Preconditions,Steps,Test Data,Expected Result,Actual Result,Status,Priority,Type,Automated
+TC-01,Home,Page loads with welcome screen,No saved history,1. Open the app,-,Welcome heading and 4 suggested prompts shown; header says 'New chat',As expected,Pass,High,Smoke,Automated
+TC-02,Send message,Send message with Enter key,App open,1. Type a question 2. Press Enter,Can I book a viewing this week?,Question shown on the right; reply streams in; input box clears,As expected,Pass,High,Smoke,Automated
+TC-03,Send message,Send message with Send button,App open,1. Type a question 2. Click Send,My geyser has stopped working,Question and one reply shown,As expected,Pass,High,Smoke,Automated
+TC-04,Send message,Suggested prompt starts a chat,Welcome screen shown,1. Click 'Find a home',-,Prompt is sent; welcome screen hidden,As expected,Pass,Medium,Smoke,Automated
+TC-05,Input validation,Send disabled when input empty,App open,1. Look at Send button without typing,(empty),Send button disabled,As expected,Pass,High,Negative,Automated
+TC-06,Input validation,Spaces-only message cannot be sent,App open,1. Type only spaces,5 spaces,Send button disabled,As expected,Pass,Medium,Negative,Automated
+TC-07,Input validation,"2,000-character limit (boundary values)",App open,1. Enter text of each length 2. Check Send button,"1,999 / 2,000 / 2,001 characters","Enabled at 1,999 and 2,000; disabled at 2,001",As expected,Pass,High,Boundary,Automated
+TC-08,Input validation,Counter shown when over the limit,App open,"1. Enter 2,001 characters","2,001 characters","Counter '2,001 / 2,000' shown in red",As expected,Pass,Medium,Boundary,Automated
+TC-09,Input validation,Counter appears only above 80% of limit,App open,"1. Enter 1,600 characters 2. Enter 1,601","1,600 / 1,601 characters","No counter at 1,600; counter at 1,601",As expected,Pass,Low,Boundary,Automated
+TC-10,Input validation,Shift+Enter adds a new line,App open,1. Type 'line one' 2. Press Shift+Enter 3. Type 'line two',-,Two lines in the box; nothing sent,As expected,Pass,Medium,Functional,Automated
+TC-11,Security,HTML in a message is shown as text,App open,1. Send an HTML/script string,<img src=x onerror=alert('xss')>,Shown as plain text; no alert or image,As expected,Pass,High,Security,Automated
+TC-12,Input validation,Spaces around message are trimmed,App open,1. Send a message with spaces before and after,'   Can I book a viewing?   ',Message shown without the extra spaces,As expected,Pass,Low,Functional,Automated
+TC-13,Reply states,Stop button stops the reply,App open,1. Send a question 2. Click Stop while reply streams,How does deposit protection work?,Reply stops; 'Reply stopped' shown,As expected,Pass,High,Functional,Automated
+TC-14,Reply states,Error shown and Try again works,App open,1. Send 'simulate error' 2. Click Try again,simulate error,Error box with 'Try again'; retry gives a full reply and removes error,As expected,Pass,High,Negative,Automated
+TC-15,Reply states,Cannot send a second message while a reply streams,App open,"1. Send a question 2. While streaming, type another and press Enter",second question,Second message not sent; typed text kept in box,As expected,Pass,Medium,Negative,Automated
+TC-16,Conversations,Title taken from first message,App open,1. Send a question,Can I book a viewing this week?,Header and sidebar show the question as the title,As expected,Pass,Medium,Functional,Automated
+TC-17,Conversations,Long title is shortened,App open,1. Send a long first message,72-character message,Title cut to 42 characters with '…',As expected,Pass,Low,Functional,Automated
+TC-18,Conversations,New chat twice creates only one empty chat,One finished chat,1. Click New chat 2. Click New chat again,-,Only one new empty chat (2 in total),As expected,Pass,Low,Functional,Automated
+TC-19,Conversations,Switch between conversations,Two chats exist,1. Click the first chat in the sidebar,-,First chat's messages shown,As expected,Pass,High,Functional,Automated
+TC-20,Conversations,Delete a conversation,One chat exists,1. Click the bin icon on the chat,-,Chat removed; sidebar shows 'Your conversations will appear here.',Deleted with no confirmation (see BUG-002),Pass,Medium,Functional,Automated
+TC-21,Saving history,History kept after reload,One finished chat,1. Reload the page,-,Same messages shown after reload,As expected,Pass,High,Functional,Automated
+TC-22,Saving history,Message kept if page reloaded during a reply,One finished chat,1. Send a second question 2. Reload while reply is loading,What documents do I need for the rent agreement?,Second question still shown after reload,Second question disappears,Fail (BUG-001),High,Negative,Automated
+TC-23,Mobile,Sidebar hidden on phone screen,Window 390 x 844,1. Open the app on a phone-size window,-,Sidebar hidden; menu button shown,As expected,Pass,High,Responsive,Automated
+TC-24,Mobile,Drawer opens and closes with Escape,Window 390 x 844,1. Tap menu button 2. Press Escape,-,"Drawer opens, focus moves into it; Escape closes it",As expected,Pass,Medium,Responsive,Automated
+TC-25,Mobile,Long word does not break layout,Window 390 x 844,1. Send a 300-character word with no spaces,'a' x 300,Text wraps; page does not scroll sideways,As expected,Pass,Medium,Responsive,Automated
+TC-26,Reply states,Copy reply button,One finished reply,1. Click the copy icon under a reply 2. Paste into Notepad,-,Icon changes to a tick; pasted text matches the reply,,Not run,Low,Functional,Manual
+TC-27,Accessibility,Keyboard-only use,App open,"1. Use only Tab, Enter and Shift+Tab to send a message and open a chat",-,Every button reachable; focus outline visible,,Not run,Medium,Accessibility,Manual
+TC-28,Input,Hindi and emoji input,App open,1. Send a message in Hindi with an emoji,"नमस्ते, 2 BHK chahiye 🏠",Text shown correctly in bubble and title,,Not run,Low,Functional,Manual
+TC-29,Compatibility,Works in Firefox and Edge,-,1. Repeat TC-01 to TC-04 in Firefox and Edge,-,Same results as Chrome,,Not run,Medium,Compatibility,Manual
+TC-30,Reply states,Starting a new chat stops the current reply,Reply streaming,1. Send a question 2. Click New chat while it streams,-,Reply stops; new empty chat opens; old chat shows 'Reply stopped',,Not run,Medium,Functional,Manual
