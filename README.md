@@ -1,4 +1,19 @@
-# Haven Chat QA
+<div align="center">
+
+# 🧪 Haven Chat QA
+
+**Manual and automated testing of my Haven Chat app: test plan, 30 test cases, a Selenium suite and bug reports.**
+
+[![CI](https://github.com/yan-12ai/haven-chat-qa/actions/workflows/ui-tests.yml/badge.svg)](https://github.com/yan-12ai/haven-chat-qa/actions/workflows/ui-tests.yml)
+
+![Python](https://img.shields.io/badge/Python-3776AB?style=flat-square&logo=python&logoColor=white)
+![Selenium](https://img.shields.io/badge/Selenium-43B02A?style=flat-square&logo=selenium&logoColor=white)
+![pytest](https://img.shields.io/badge/pytest-0A9EDC?style=flat-square&logo=pytest&logoColor=white)
+![GitHub Actions](https://img.shields.io/badge/GitHub_Actions-2088FF?style=flat-square&logo=githubactions&logoColor=white)
+
+<img src="bug-reports/evidence/BUG-001-1-before-reload.png" alt="Screenshot from bug report BUG-001" width="700">
+
+</div>
 
 Manual and automated testing of [Haven Chat](https://github.com/yan-12ai/haven-chat), my React chat app for renters ([live demo](https://yan-12ai.github.io/haven-chat/)).
 
